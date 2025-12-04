@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>OAuth2 Authorization Server</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .user-info {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .endpoints {
+            margin-top: 30px;
+        }
+        .endpoint-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .endpoint-list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .endpoint-list li:last-child {
+            border-bottom: none;
+        }
+        .endpoint-list a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .endpoint-list a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .btn-logout {
+            background-color: #dc3545;
+        }
+        .btn-logout:hover {
+            background-color: #c82333;
+        }
+        .test-info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>OAuth2 Authorization Server</h1>
+
+    <!-- Fixed: Using sec:authorize instead of #authorization.expression -->
+    <div sec:authorize="isAuthenticated()" class="user-info">
+        <p>Welcome, <strong><span sec:authentication="name">User</span></strong>!</p>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-logout">Logout</button>
+        </form>
+    </div>
+
+    <div sec:authorize="!isAuthenticated()">
+        <p>You are not logged in.</p>
+        <a href="/login" class="btn">Login</a>
+    </div>
+
+    <div class="endpoints">
+        <h2>OAuth2 Endpoints</h2>
+        <ul class="endpoint-list">
+            <li>
+                <a th:href="@{/.well-known/openid-configuration}" target="_blank">
+                    OpenID Configuration
+                </a>
+                <p><small>/.well-known/openid-configuration</small></p>
+            </li>
+            <li>
+                <a th:href="@{/oauth2/authorize?response_type=code&client_id=oidc-client&scope=openid read&redirect_uri=https://oauth.pstmn.io/v1/callback&state=12345}"
+                   target="_blank">
+                    Authorization Endpoint
+                </a>
+                <p><small>/oauth2/authorize</small></p>
+            </li>
+            <li>
+                <a th:href="@{/oauth2/jwks}" target="_blank">
+                    JWKS Endpoint
+                </a>
+                <p><small>/oauth2/jwks</small></p>
+            </li>
+            <li>
+                <a href="http://localhost:9000/oauth2/token" target="_blank">
+                    Token Endpoint
+                </a>
+                <p><small>/oauth2/token</small></p>
+            </li>
+            <li>
+                <a th:href="@{/oauth2/introspect}" target="_blank">
+                    Token Introspection Endpoint
+                </a>
+                <p><small>/oauth2/introspect</small></p>
+            </li>
+            <li>
+                <a th:href="@{/oauth2/revoke}" target="_blank">
+                    Token Revocation Endpoint
+                </a>
+                <p><small>/oauth2/revoke</small></p>
+            </li>
+        </ul>
+    </div>
+
+    <div class="test-info">
+        <h3>Test Credentials</h3>
+        <p><strong>Username:</strong> admin</p>
+        <p><strong>Password:</strong> admin123</p>
+        <p><strong>Client ID:</strong> oidc-client</p>
+        <p><strong>Client Secret:</strong> secret</p>
+        <p><strong>Basic Auth Header:</strong> <code>Authorization: Basic b2lkYy1jbGllbnQ6c2VjcmV0</code></p>
+    </div>
+</div>
+</body>
+</html>

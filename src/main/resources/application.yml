@@ -1,0 +1,47 @@
+server:
+  port: 9000
+  servlet:
+    context-path: /
+spring:
+  application:
+   name: oauth2_authorize_demo
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: qwerqwer
+    url: jdbc:postgresql://localhost:6666/oauth_db
+
+  jpa:
+    hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+
+
+    # Security configuration
+  security:
+      oauth2:
+        authorization-server:
+          endpoint:
+            authorization-uri: /oauth2/authorize
+            token-uri: /oauth2/token
+            jwk-set-uri: /oauth2/jwks
+            token-introspection-uri: /oauth2/introspect
+            token-revocation-uri: /oauth2/revoke
+
+
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    micro.oauth_demo: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
